@@ -1,0 +1,365 @@
+/* ── Telco Connect Admin Dashboard ── */
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* ── Header ── */
+header {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 28px;
+}
+
+.brand h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.badge {
+    background: rgba(74, 158, 255, 0.15);
+    color: #4a9eff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.meta-text {
+    color: #888;
+    font-size: 13px;
+}
+
+#refresh-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+#refresh-btn:hover {
+    background: rgba(74, 158, 255, 0.15);
+    color: #4a9eff;
+    border-color: rgba(74, 158, 255, 0.3);
+}
+
+/* ── Main Layout ── */
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 32px;
+}
+
+/* ── Cards ── */
+.card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+}
+
+.card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.card-subtitle {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+/* ── Stats Row ── */
+.card-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.stat-card .stat-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.stat-card .stat-label {
+    font-size: 13px;
+    color: #999;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-card .stat-pct {
+    font-size: 14px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.stat-card.positive {
+    border-color: rgba(0, 210, 106, 0.25);
+}
+.stat-card.positive .stat-value {
+    color: #00d26a;
+}
+
+.stat-card.neutral {
+    border-color: rgba(240, 173, 78, 0.25);
+}
+.stat-card.neutral .stat-value {
+    color: #f0ad4e;
+}
+
+.stat-card.negative {
+    border-color: rgba(255, 59, 59, 0.25);
+}
+.stat-card.negative .stat-value {
+    color: #ff3b3b;
+}
+
+/* ── Two Column Layout ── */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+/* ── Chart ── */
+.chart-container {
+    position: relative;
+    height: 280px;
+    margin-top: 16px;
+}
+
+/* ── Sentiment Badges ── */
+.sentiment-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge-positive {
+    background: rgba(0, 210, 106, 0.15);
+    color: #00d26a;
+}
+
+.badge-neutral {
+    background: rgba(240, 173, 78, 0.15);
+    color: #f0ad4e;
+}
+
+.badge-negative {
+    background: rgba(255, 59, 59, 0.15);
+    color: #ff3b3b;
+}
+
+/* ── Conversation Feed ── */
+.convo-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 16px 0;
+}
+
+.convo-row:last-child {
+    border-bottom: none;
+}
+
+.convo-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.convo-user {
+    font-weight: 600;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.convo-time {
+    color: #666;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+.convo-messages {
+    padding-left: 8px;
+}
+
+.msg {
+    font-size: 14px;
+    margin-bottom: 4px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.user-msg {
+    background: rgba(74, 158, 255, 0.08);
+    border-left: 3px solid #4a9eff;
+}
+
+.bot-msg {
+    background: rgba(0, 210, 106, 0.06);
+    border-left: 3px solid #00d26a;
+}
+
+/* ── Alert Items ── */
+.alert-item {
+    background: rgba(255, 59, 59, 0.06);
+    border: 1px solid rgba(255, 59, 59, 0.15);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+}
+
+.alert-item:last-child {
+    margin-bottom: 0;
+}
+
+.alert-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.alert-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ff3b3b;
+}
+
+.alert-score {
+    font-size: 11px;
+    color: #999;
+}
+
+.alert-user {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 4px;
+}
+
+.alert-text {
+    font-size: 14px;
+    color: #e0e0e0;
+    font-style: italic;
+}
+
+/* ── Empty State ── */
+.empty-msg {
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+    padding: 32px 16px;
+}
+
+.empty-msg.success {
+    color: #00d26a;
+}
+
+/* ── Footer ── */
+footer {
+    text-align: center;
+    padding: 24px;
+    color: #555;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    margin-top: 24px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .card-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+    main {
+        padding: 16px;
+    }
+    header {
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 500px) {
+    .card-row {
+        grid-template-columns: 1fr;
+    }
+    .brand h1 {
+        font-size: 18px;
+    }
+}

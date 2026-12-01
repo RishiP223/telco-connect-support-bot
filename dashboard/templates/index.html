@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telco Connect — Admin Dashboard</title>
+    <meta name="description" content="Admin dashboard for Telco Connect customer support bot. View conversations, sentiment trends, and escalation alerts.">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="dashboard-header">
+        <div class="header-content">
+            <div class="brand">
+                <span class="brand-icon">📞</span>
+                <h1>Telco Connect</h1>
+                <span class="badge">Admin Dashboard</span>
+            </div>
+            <div class="header-actions">
+                <span id="last-updated" class="meta-text">Loading...</span>
+                <button id="refresh-btn" onclick="refreshAll()">↻ Refresh</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Stats Row -->
+        <section id="stats-row" class="card-row">
+            <div class="stat-card" id="stat-total">
+                <div class="stat-value" id="total-count">—</div>
+                <div class="stat-label">Total Conversations</div>
+            </div>
+            <div class="stat-card positive" id="stat-positive">
+                <div class="stat-value" id="positive-count">—</div>
+                <div class="stat-label">Positive</div>
+                <div class="stat-pct" id="positive-pct"></div>
+            </div>
+            <div class="stat-card neutral" id="stat-neutral">
+                <div class="stat-value" id="neutral-count">—</div>
+                <div class="stat-label">Neutral</div>
+                <div class="stat-pct" id="neutral-pct"></div>
+            </div>
+            <div class="stat-card negative" id="stat-negative">
+                <div class="stat-value" id="negative-count">—</div>
+                <div class="stat-label">Negative</div>
+                <div class="stat-pct" id="negative-pct"></div>
+            </div>
+        </section>
+
+        <!-- Charts + Alerts Row -->
+        <section class="two-col">
+            <!-- Sentiment Chart -->
+            <div class="card" id="chart-card">
+                <h2>Sentiment Distribution</h2>
+                <div class="chart-container">
+                    <canvas id="sentiment-chart"></canvas>
+                </div>
+                <p id="chart-empty" class="empty-msg" style="display:none;">No data yet. Start chatting with the bot!</p>
+            </div>
+
+            <!-- Negative Alerts -->
+            <div class="card" id="alerts-card">
+                <h2>⚠️ Escalation Alerts</h2>
+                <p class="card-subtitle">Recent negative interactions requiring attention</p>
+                <div id="alerts-list">
+                    <p class="empty-msg">Loading...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conversation Feed -->
+        <section class="card" id="feed-card">
+            <h2>Conversation Feed</h2>
+            <p class="card-subtitle">All interactions, most recent first</p>
+            <div id="conversation-feed">
+                <p class="empty-msg">Loading...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Telco Connect Customer Support Bot — Dashboard v1.0</p>
+    </footer>
+
+    <script>
+        // ── Chart instance ──
+        let sentimentChart = null;
+
+        // ── Fetch + Render ──
+        async function fetchSentimentSummary() {
+            try {
+                const res = await fetch('/api/sentiment-summary');
+                const data = await res.json();
+
+                document.getElementById('total-count').textContent = data.total;
+                document.getElementById('positive-count').textContent = data.positive;
+                document.getElementById('neutral-count').textContent = data.neutral;
+                document.getElementById('negative-count').textContent = data.negative;
+                document.getElementById('positive-pct').textContent = data.total > 0 ? data.positive_pct + '%' : '';
+                document.getElementById('neutral-pct').textContent = data.total > 0 ? data.neutral_pct + '%' : '';
+                document.getElementById('negative-pct').textContent = data.total > 0 ? data.negative_pct + '%' : '';
+
+                renderChart(data);
+            } catch (e) {
+                console.error('Failed to fetch sentiment summary:', e);
+            }
+        }
+
+        function renderChart(data) {
+            const canvas = document.getElementById('sentiment-chart');
+            const emptyMsg = document.getElementById('chart-empty');
+
+            if (data.total === 0) {
+                canvas.style.display = 'none';
+                emptyMsg.style.display = 'block';
+                return;
+            }
+            canvas.style.display = 'block';
+            emptyMsg.style.display = 'none';
+
+            if (sentimentChart) sentimentChart.destroy();
+
+            sentimentChart = new Chart(canvas, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Positive', 'Neutral', 'Negative'],
+                    datasets: [{
+                        data: [data.positive, data.neutral, data.negative],
+                        backgroundColor: ['#00d26a', '#f0ad4e', '#ff3b3b'],
+                        borderColor: ['#00b85c', '#d4942e', '#e02020'],
+                        borderWidth: 2,
+                        hoverOffset: 8,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#ccc',
+                                padding: 16,
+                                font: { size: 13 }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        async function fetchConversations() {
+            try {
+                const res = await fetch('/api/conversations');
+                const data = await res.json();
+                const feed = document.getElementById('conversation-feed');
+
+                if (data.length === 0) {
+                    feed.innerHTML = '<p class="empty-msg">No conversations yet. Send a message to the Telegram bot!</p>';
+                    return;
+                }
+
+                feed.innerHTML = data.map(c => {
+                    const badge = sentimentBadge(c.sentiment);
+                    const time = formatTime(c.timestamp);
+                    return `
+                        <div class="convo-row">
+                            <div class="convo-meta">
+                                ${badge}
+                                <span class="convo-user">${escapeHtml(c.user_name || 'User')}</span>
+                                <span class="convo-time">${time}</span>
+                            </div>
+                            <div class="convo-messages">
+                                <div class="msg user-msg"><strong>User:</strong> ${escapeHtml(c.user_message)}</div>
+                                <div class="msg bot-msg"><strong>Bot:</strong> ${escapeHtml(c.bot_response)}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                console.error('Failed to fetch conversations:', e);
+            }
+        }
+
+        async function fetchNegative() {
+            try {
+                const res = await fetch('/api/negative');
+                const data = await res.json();
+                const list = document.getElementById('alerts-list');
+
+                if (data.length === 0) {
+                    list.innerHTML = '<p class="empty-msg success">✅ No negative interactions. All customers are happy!</p>';
+                    return;
+                }
+
+                list.innerHTML = data.map(c => {
+                    const time = formatTime(c.timestamp);
+                    const score = (c.sentiment_score * 100).toFixed(0);
+                    return `
+                        <div class="alert-item">
+                            <div class="alert-header">
+                                <span class="alert-badge">🔴 ${escapeHtml(c.sentiment)}</span>
+                                <span class="alert-score">${score}% confidence</span>
+                                <span class="convo-time">${time}</span>
+                            </div>
+                            <div class="alert-user">${escapeHtml(c.user_name || 'User')}</div>
+                            <div class="alert-text">"${escapeHtml(c.user_message)}"</div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                console.error('Failed to fetch negative alerts:', e);
+            }
+        }
+
+        // ── Helpers ──
+        function sentimentBadge(sentiment) {
+            const colors = {
+                'positive': 'badge-positive',
+                'very positive': 'badge-positive',
+                'neutral': 'badge-neutral',
+                'negative': 'badge-negative',
+                'very negative': 'badge-negative',
+            };
+            const cls = colors[sentiment] || 'badge-neutral';
+            return `<span class="sentiment-badge ${cls}">${sentiment}</span>`;
+        }
+
+        function formatTime(timestamp) {
+            if (!timestamp) return '';
+            const d = new Date(timestamp);
+            return d.toLocaleString('en-IN', {
+                day: '2-digit', month: 'short',
+                hour: '2-digit', minute: '2-digit',
+                hour12: true
+            });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ── Refresh All ──
+        async function refreshAll() {
+            document.getElementById('last-updated').textContent = 'Refreshing...';
+            await Promise.all([
+                fetchSentimentSummary(),
+                fetchConversations(),
+                fetchNegative(),
+            ]);
+            const now = new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+            document.getElementById('last-updated').textContent = `Last updated: ${now}`;
+        }
+
+        // ── Init ──
+        refreshAll();
+
+        // Auto-refresh every 30 seconds
+        setInterval(refreshAll, 30000);
+    </script>
+
+</body>
+</html>

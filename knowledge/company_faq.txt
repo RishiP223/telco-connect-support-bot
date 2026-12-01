@@ -1,0 +1,29 @@
+Question: How can I check my current plan's remaining data and talk time balance?
+Answer: You can check your remaining data, SMS, and talk time balance by logging into the Telco Connect mobile app, visiting our website dashboard, or by dialing the USSD code *121# from your registered mobile number. You will receive an instant popup or summary SMS with details of your active benefits.
+
+Question: What should I do if my mobile internet is running extremely slow or not working?
+Answer: If your internet is slow, first try toggling Airplane Mode on for 10 seconds and then off to refresh your network connection. If that does not help, ensure that Mobile Data is enabled in your settings, check if you have exceeded your daily high-speed data limit, and restart your phone. If issues persist, check our online network outage map or contact support.
+
+Question: How do I upgrade my current mobile plan or subscribe to a new data pack?
+Answer: You can upgrade your plan or purchase add-on data packs directly through the Telco Connect mobile app or website under the 'Plans' section. Alternatively, you can dial *121# to view available plans and purchase them using your account balance, or visit any authorized retail store.
+
+Question: What is your policy on billing cycles and automatic payments?
+Answer: Our billing cycle runs monthly from the 1st to the 28th, 29th, 30th, or 31st depending on the month of your activation. Bills are generated on the 1st of every month and are due within 15 days. If you enroll in Autopay using a credit card or bank account, your payment will be processed automatically 2 days before the due date, and you will receive a $5 monthly discount on eligible unlimited plans.
+
+Question: What happens if I miss my bill payment due date? Is there a grace period?
+Answer: If you miss your payment due date, you are granted a 5-day grace period to clear your dues without any late fees or service interruption. If payment is not received by the end of the grace period, a late fee of $15 or 1.5% of the unpaid balance (whichever is higher) will be charged, and your outgoing services (calls, SMS, and data) may be temporarily suspended.
+
+Question: How can I convert my physical SIM card to an eSIM?
+Answer: To convert your physical SIM to an eSIM, go to the 'SIM Management' section of the Telco Connect app and select 'Convert to eSIM'. Enter your device's EID number, which can be found in your phone's settings under 'About Phone'. Once requested, you will receive a QR code via your registered email. Scan this QR code on your phone while connected to Wi-Fi to install the eSIM profile. Your physical SIM will automatically deactivate within 2 hours.
+
+Question: What should I do if I lose my SIM card or if my phone is stolen?
+Answer: If your SIM card is lost or phone is stolen, please log into your account online or call our emergency hotline at 1-800-555-0199 immediately to suspend your line and prevent unauthorized use. You can order a replacement SIM card online for a fee of $10, or visit any local Telco Connect store with a valid government-issued photo ID to get an instant replacement SIM.
+
+Question: Do you support international roaming, and how can I activate it?
+Answer: Yes, international roaming is supported in over 150 countries. You can activate international roaming through the Telco Connect app before you travel. We offer two types of plans: a 'Pay-As-You-Go' rate and 'Global Roaming Packs' which offer unlimited talk, text, and 5GB of high-speed data per week for a flat fee of $45. To avoid unexpected charges, we recommend activating a Global Roaming Pack.
+
+Question: How can I set up Wi-Fi Calling on my phone?
+Answer: Wi-Fi Calling allows you to make calls and send texts over a Wi-Fi network when cellular coverage is weak. To activate it, go to your phone's settings, select 'Connections' or 'Mobile Network', find 'Wi-Fi Calling', and toggle it on. You may be prompted to enter an emergency 911 address. Once enabled, your phone will automatically switch to Wi-Fi calling when connected to a suitable Wi-Fi network.
+
+Question: How do I contact a customer support representative, and what are your operating hours?
+Answer: You can chat with our support team 24/7 through the Telco Connect mobile app or website. If you prefer to speak to a human representative over the phone, call 611 from your Telco Connect mobile number or dial 1-800-555-0100 from any other phone. Phone support is available daily from 8:00 AM to 10:00 PM Eastern Time.
